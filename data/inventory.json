@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "id": "ITM-000001",
+      "name": "Example cordless drill",
+      "ownerId": "OWN-0001",
+      "locationId": "LOC-0002",
+      "containerId": "BOX-000001",
+      "category": "Tools",
+      "status": "Available",
+      "serial": "",
+      "tags": [
+        "example",
+        "tool"
+      ],
+      "description": "Replace this example with a real item.",
+      "photo": ""
+    },
+    {
+      "id": "ITM-000002",
+      "name": "Example multimeter",
+      "ownerId": "OWN-0001",
+      "locationId": "LOC-0003",
+      "containerId": "",
+      "category": "Electronics",
+      "status": "Stored",
+      "serial": "",
+      "tags": [
+        "example",
+        "meter"
+      ],
+      "description": "Example item.",
+      "photo": ""
+    }
+  ],
+  "owners": [
+    {
+      "id": "OWN-0001",
+      "name": "Mssr"
+    }
+  ],
+  "locations": [
+    {
+      "id": "LOC-0001",
+      "name": "House",
+      "parentId": "",
+      "kind": "place"
+    },
+    {
+      "id": "LOC-0002",
+      "name": "Workshop",
+      "parentId": "LOC-0001",
+      "kind": "room"
+    },
+    {
+      "id": "LOC-0003",
+      "name": "Garage",
+      "parentId": "LOC-0001",
+      "kind": "room"
+    },
+    {
+      "id": "LOC-0004",
+      "name": "Workshop / Cabinet A / Drawer 1",
+      "parentId": "LOC-0002",
+      "kind": "storage"
+    }
+  ],
+  "containers": [
+    {
+      "id": "BOX-000001",
+      "name": "Example toolbox",
+      "locationId": "LOC-0002",
+      "ownerId": "OWN-0001",
+      "parentContainerId": "",
+      "status": "Stored",
+      "description": "Example container."
+    }
+  ]
+}
