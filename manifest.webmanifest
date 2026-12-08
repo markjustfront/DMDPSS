@@ -1,1 +1,1 @@
-{"name":"My Inventory","short_name":"Inventory","start_url":"./","display":"standalone","background_color":"#f5f7fb","theme_color":"#111827","icons":[]}
+{"name":"DMDPSS · Data Matrix personal inventory","short_name":"DMDPSS","start_url":"./","display":"standalone","background_color":"#f7f7f5","theme_color":"#f7f7f5","icons":[{"src":"favicon.svg","sizes":"any","type":"image/svg+xml"},{"src":"apple-touch-icon.png","sizes":"180x180","type":"image/png"}]}

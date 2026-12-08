@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DMDPSS">
+  <title>DMDPSS</title>
+  <style>
+    .tile { fill: #1f1f1d; }
+    .g { stroke: #f7f7f5; }
+    .f { fill: #f7f7f5; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f3f2ee; }
+      .g { stroke: #1a1a18; }
+      .f { fill: #1a1a18; }
+    }
+  </style>
+  <rect width="512" height="512" rx="112.64" class="tile"/>
+  <g fill="none" class="g" stroke-width="28" stroke-linejoin="round">
+    <path d="M120 196h272v176a20 20 0 0 1-20 20H140a20 20 0 0 1-20-20z"/>
+    <path d="M104 140h304v56H104z"/>
+  </g>
+  <g class="f">
+    <rect x="172" y="250" width="14" height="88"/>
+    <rect x="200" y="250" width="28" height="88"/>
+    <rect x="242" y="250" width="10" height="88"/>
+    <rect x="266" y="250" width="22" height="88"/>
+    <rect x="302" y="250" width="10" height="88"/>
+    <rect x="326" y="250" width="14" height="88"/>
+  </g>
+</svg>
