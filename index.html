@@ -1,39 +1,83 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
-<title>My Inventory</title></head><body>
-<header><div><small>PERSONAL INVENTORY</small><h1>My Stuff</h1></div><button id="install" hidden>Install</button></header>
-<main>
-<section class="hero"><div><h2>Find it. Scan it. Know where it is.</h2><p>Permanent IDs for objects, boxes and locations.</p></div><button class="primary" onclick="openScan()">Scan</button></section>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DMDPSS · Data Matrix personal inventory</title>
+<meta name="description" content="DMDPSS (Data Matrix Driven Personal Storage System): a personal inventory for objects, boxes and locations with permanent Data Matrix IDs, camera scanning, label generation, search and local editing.">
+<meta name="author" content="markjustfront">
+<meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://markjustfront.github.io/DMDPSS/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ayllon Works">
+<meta property="og:title" content="DMDPSS · Data Matrix personal inventory">
+<meta property="og:description" content="Find it. Scan it. Know where it is. Permanent Data Matrix IDs for objects, boxes and locations.">
+<meta property="og:url" content="https://markjustfront.github.io/DMDPSS/">
+<meta property="og:image" content="https://markjustfront.github.io/DMDPSS/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DMDPSS — Data Matrix driven personal storage system">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DMDPSS · Data Matrix personal inventory">
+<meta name="twitter:description" content="Find it. Scan it. Know where it is. Permanent Data Matrix IDs for objects, boxes and locations.">
+<meta name="twitter:image" content="https://markjustfront.github.io/DMDPSS/img/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header>
+<div class="brand"><img class="brand-mark" src="favicon.svg" alt="" width="38" height="38"><div><small>Personal inventory</small><h1>My Stuff</h1></div></div>
+<button id="install" hidden>Install</button>
+</header>
+
+<main id="content">
+<section class="hero"><div><p class="kicker">DMDPSS · Data Matrix driven personal storage system</p><h2>Find it. Scan it. Know where it is.</h2><p>Permanent IDs for objects, boxes and locations.</p></div><button class="primary" onclick="openScan()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M7 12h10"/></svg>Scan</button></section>
 <div id="stats" class="stats"></div>
-<section class="toolbar"><input id="search" type="search" placeholder="Search items, IDs, owners, locations, tags…"><button class="secondary" onclick="openScan()">📷 Scan</button><button class="secondary" onclick="openGenerator()">▦ Label</button></section>
-<div id="chips" class="chips"></div><section id="results" class="grid"></section>
+<section class="toolbar"><input id="search" type="search" aria-label="Search inventory" placeholder="Search items, IDs, owners, locations, tags…"><button class="secondary" onclick="openScan()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M7 12h10"/></svg>Scan</button><button class="secondary" onclick="openGenerator()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 4h16v4H4z" fill="currentColor" stroke="none"/><path d="M8 11v6M11 11v6M14 11v6M17 11v6" stroke-width="1.2"/></svg>Label</button></section>
+<div id="chips" class="chips"></div>
+<section id="results" class="grid" aria-label="Items"></section>
 <section class="section"><div class="sectionTitle"><h2>Locations</h2><button class="secondary" onclick="openLocationEditor()">+ Location</button></div><div id="locations" class="locationGrid"></div></section>
 <section class="section"><div class="sectionTitle"><h2>Containers</h2><button class="secondary" onclick="openContainerEditor()">+ Container</button></div><div id="containers" class="locationGrid"></div></section>
 </main>
-<footer class="footer-dev"><a href="https://markjustfront.github.io/ayllon-works/" target="_blank" rel="noopener">markjustfront · AYLLON WORKS</a></footer>
-<nav><a href="#home">Inventory</a><a href="#scan" onclick="openScan()">Scan</a><a href="#labels" onclick="openGenerator()">Labels</a><a href="#manage" onclick="openManage()">Manage</a></nav>
 
-<dialog id="scanDlg"><div class="dlghead"><h2>Scan Data Matrix</h2><button onclick="closeDlg('scanDlg')">✕</button></div>
+<footer class="footer-dev"><a href="https://markjustfront.github.io/ayllon-works/" target="_blank" rel="noopener">markjustfront · AYLLON WORKS</a></footer>
+
+<nav aria-label="Main">
+<a href="#home" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 5h18v4H3z"/></svg><span>Inventory</span></a>
+<a href="#scan" onclick="openScan()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M7 12h10"/></svg><span>Scan</span></a>
+<a href="#labels" onclick="openGenerator()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 4h16v4H4z" fill="currentColor" stroke="none"/><path d="M8 11v6M11 11v6M14 11v6M17 11v6" stroke-width="1.2"/></svg><span>Labels</span></a>
+<a href="#manage" onclick="openManage()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Manage</span></a>
+</nav>
+
+<dialog id="scanDlg" aria-labelledby="scanTitle"><div class="dlghead"><h2 id="scanTitle">Scan Data Matrix</h2><button onclick="closeDlg('scanDlg')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="scanner"><video id="video" playsinline muted></video><div class="cross"></div></div><p id="scanMsg" class="muted">Start the camera and point it at a Data Matrix.</p>
 <div class="row"><button class="primary" onclick="startScan()">Start camera</button><button class="secondary" onclick="stopScan()">Stop</button></div>
-<div class="manual"><input id="manual" placeholder="ITM-000001 or BOX-000001"><button class="primary" onclick="lookupManual()">Open</button></div></dialog>
+<div class="manual"><input id="manual" aria-label="Enter a permanent ID" placeholder="ITM-000001 or BOX-000001"><button class="primary" onclick="lookupManual()">Open</button></div></dialog>
 
-<dialog id="labelDlg"><div class="dlghead"><h2>Data Matrix label generator</h2><button onclick="closeDlg('labelDlg')">✕</button></div><div class="pad">
+<dialog id="labelDlg" aria-labelledby="labelTitle"><div class="dlghead"><h2 id="labelTitle">Data Matrix label generator</h2><button onclick="closeDlg('labelDlg')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pad">
 <label>Permanent ID<input id="labelId" placeholder="ITM-000001" oninput="renderMatrix()"></label>
 <label>Human-readable text<input id="labelText" placeholder="ITM-000001" oninput="renderMatrix()"></label>
-<div class="matrix"><canvas id="matrix"></canvas></div><div class="row"><button class="primary" onclick="downloadMatrix()">Download PNG</button><button class="secondary" onclick="printMatrix()">Print</button></div>
+<div class="matrix"><canvas id="matrix" aria-label="Data Matrix code"></canvas></div><div class="row"><button class="primary" onclick="downloadMatrix()">Download PNG</button><button class="secondary" onclick="printMatrix()">Print</button></div>
 <p class="muted">Encode only the permanent ID, so labels never need changing when item data changes.</p></div></dialog>
 
-<dialog id="manageDlg"><div class="dlghead"><h2>Manage</h2><button onclick="closeDlg('manageDlg')">✕</button></div><div class="pad">
+<dialog id="manageDlg" aria-labelledby="manageTitle"><div class="dlghead"><h2 id="manageTitle">Manage</h2><button onclick="closeDlg('manageDlg')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pad">
 <p class="muted">Static GitHub Pages cannot safely write to your repository. Edits are local until you export the JSON and commit it to GitHub.</p>
 <div class="row wrap"><button class="primary" onclick="openItemEditor()">+ Item</button><button class="secondary" onclick="openContainerEditor()">+ Container</button><button class="secondary" onclick="openLocationEditor()">+ Location</button><button class="secondary" onclick="openOwnerEditor()">+ Owner</button><button class="secondary" onclick="exportDB()">Export database</button><label class="secondary file">Import database<input type="file" id="importDB" accept=".json" hidden></label><button class="danger" onclick="resetDB()">Discard local changes</button></div>
 <div id="manageList"></div></div></dialog>
 
-<dialog id="itemDlg"><div class="dlghead"><h2 id="itemTitle">Item</h2><button onclick="closeDlg('itemDlg')">✕</button></div><form id="itemForm" class="pad"></form></dialog>
-<dialog id="containerDlg"><div class="dlghead"><h2 id="containerTitle">Container</h2><button onclick="closeDlg('containerDlg')">✕</button></div><form id="containerForm" class="pad"></form></dialog>
-<dialog id="locationDlg"><div class="dlghead"><h2 id="locationTitle">Location</h2><button onclick="closeDlg('locationDlg')">✕</button></div><form id="locationForm" class="pad"></form></dialog>
-<dialog id="ownerDlg"><div class="dlghead"><h2>Owner</h2><button onclick="closeDlg('ownerDlg')">✕</button></div><form id="ownerForm" class="pad"></form></dialog>
-<div id="toast" class="toast"></div>
+<dialog id="itemDlg" aria-labelledby="itemTitle"><div class="dlghead"><h2 id="itemTitle">Item</h2><button onclick="closeDlg('itemDlg')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form id="itemForm" class="pad"></form></dialog>
+<dialog id="containerDlg" aria-labelledby="containerTitle"><div class="dlghead"><h2 id="containerTitle">Container</h2><button onclick="closeDlg('containerDlg')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form id="containerForm" class="pad"></form></dialog>
+<dialog id="locationDlg" aria-labelledby="locationTitle"><div class="dlghead"><h2 id="locationTitle">Location</h2><button onclick="closeDlg('locationDlg')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form id="locationForm" class="pad"></form></dialog>
+<dialog id="ownerDlg" aria-labelledby="ownerTitle"><div class="dlghead"><h2 id="ownerTitle">Owner</h2><button onclick="closeDlg('ownerDlg')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form id="ownerForm" class="pad"></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/@zxing/browser@0.2.1"></script><script src="https://unpkg.com/bwip-js@4.11.4/dist/bwip-js-min.js"></script><script src="app.js"></script>
-</body></html>
+</body>
+</html>
